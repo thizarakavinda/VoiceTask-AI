@@ -63,7 +63,8 @@ class GoogleButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Brand(Brands.google),
+            Brand(Brands.google, size: responsiveFontSize + 4),
+            const SizedBox(width: 10),
             Text(
               label,
               style: TextStyle(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:voice_task_ai/routes/app_routes.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {

@@ -17,132 +17,196 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
 
-    final isSmall = screenHeight < 700;
-    final isTiny = screenHeight < 600;
+    final isTablet = screenWidth >= 600;
+    final isLargeTablet = screenWidth >= 900;
 
-    final verticalPadding = isTiny
-        ? 8.0
-        : isSmall
-        ? 12.0
+    final horizontalPadding = isLargeTablet
+        ? screenWidth * 0.25
+        : isTablet
+        ? screenWidth * 0.15
         : 20.0;
-    final headingFontSize = isTiny
-        ? 22.0
-        : isSmall
-        ? 26.0
-        : 30.0;
-    final subFontSize = isTiny
-        ? 13.0
-        : isSmall
-        ? 14.0
-        : 16.0;
-    final sectionGap = isTiny
-        ? 12.0
-        : isSmall
-        ? 18.0
-        : 30.0;
-    final fieldGap = isTiny
-        ? 6.0
-        : isSmall
-        ? 10.0
-        : 0.0;
+
+    final appBarFontSize = isLargeTablet
+        ? 30.0
+        : isTablet
+        ? 28.0
+        : 25.0;
+    final appBarHeight = isTablet ? 64.0 : 56.0;
 
     return Scaffold(
       backgroundColor: AppColors.white,
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: AppColors.white,
         centerTitle: true,
         automaticallyImplyLeading: false,
-        toolbarHeight: isTiny ? 44 : 56,
+        toolbarHeight: appBarHeight,
         title: Text(
           'VoiceTask AI',
           style: GoogleFonts.aBeeZee(
             fontWeight: FontWeight.bold,
-            fontSize: isTiny ? 20 : 25,
+            fontSize: appBarFontSize,
             color: AppColors.darkPrimary,
           ),
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: verticalPadding,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Welcome back',
-                style: TextStyle(
-                  fontSize: headingFontSize,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: isTiny ? 2 : 5),
-              Text(
-                isTiny
-                    ? 'Manage your tasks effortlessly'
-                    : 'Continue managing your tasks\neffortlessly',
-                style: TextStyle(
-                  fontSize: subFontSize,
-                  color: const Color.fromARGB(255, 87, 86, 86),
-                ),
-              ),
-              SizedBox(height: sectionGap),
-              GoogleButton(
-                backgroundColor: AppColors.darkBackground,
-                label: 'Sign in with Google',
-                borderRadius: 12,
-                onPressed: () {},
-              ),
-              SizedBox(height: sectionGap),
-              Row(
-                children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text(
-                      "or continue with",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: isTiny ? 12 : 14,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: isLargeTablet ? 560.0 : double.infinity,
+            ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final h = constraints.maxHeight;
+
+                // All spacing is proportional to available height — no fixed gaps
+                final topGap = h * 0.030;
+                final sectionGap = h * 0.048;
+                final fieldGap = h * 0.010;
+                final buttonTopGap = h * 0.038;
+                final bottomPad = h * 0.020;
+
+                final headingFontSize = isLargeTablet
+                    ? 36.0
+                    : isTablet
+                    ? 32.0
+                    : (h < 600
+                          ? 21.0
+                          : h < 700
+                          ? 25.0
+                          : 30.0);
+
+                final subFontSize = isTablet
+                    ? 17.0
+                    : (h < 600
+                          ? 12.0
+                          : h < 700
+                          ? 14.0
+                          : 16.0);
+
+                final fieldVerticalPadding = isTablet
+                    ? 16.0
+                    : h < 600
+                    ? 9.0
+                    : h < 700
+                    ? 11.0
+                    : 14.0;
+
+                final isDense = !isTablet && h < 700;
+
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(height: topGap),
+
+                      // ── Heading ──────────────────────────────────────────
+                      Text(
+                        'Welcome back',
+                        style: TextStyle(
+                          fontSize: headingFontSize,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
+                      SizedBox(height: h * 0.006),
+                      Text(
+                        'Continue managing your tasks effortlessly',
+                        style: TextStyle(
+                          fontSize: subFontSize,
+                          color: const Color.fromARGB(255, 87, 86, 86),
+                        ),
+                      ),
+
+                      SizedBox(height: sectionGap),
+
+                      // ── Google button ─────────────────────────────────────
+                      GoogleButton(
+                        backgroundColor: AppColors.darkBackground,
+                        label: 'Sign in with Google',
+                        borderRadius: isTablet ? 14 : 12,
+                        onPressed: () {},
+                      ),
+
+                      SizedBox(height: sectionGap),
+
+                      // ── Divider ───────────────────────────────────────────
+                      Row(
+                        children: [
+                          const Expanded(child: Divider()),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(
+                              'or continue with',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: isTablet ? 15.0 : 14.0,
+                              ),
+                            ),
+                          ),
+                          const Expanded(child: Divider()),
+                        ],
+                      ),
+
+                      SizedBox(height: sectionGap),
+
+                      // ── Fields ────────────────────────────────────────────
+                      Theme(
+                        data: Theme.of(context).copyWith(
+                          inputDecorationTheme: Theme.of(context)
+                              .inputDecorationTheme
+                              .copyWith(
+                                isDense: isDense,
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: fieldVerticalPadding,
+                                ),
+                              ),
+                        ),
+                        child: Column(
+                          children: [
+                            CustomTextField(
+                              labelText: 'Email Address',
+                              hintText: 'example@company.com',
+                            ),
+                            SizedBox(height: fieldGap),
+                            CustomTextField(
+                              labelText: 'Password',
+                              isPassword: true,
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(height: buttonTopGap),
+
+                      // ── Sign In button ────────────────────────────────────
+                      PrimaryButton(
+                        label: 'Sign In',
+                        borderRadius: isTablet ? 14 : 12,
+                        onPressed: () {},
+                      ),
+
+                      // ── Flexible gap fills remaining space ────────────────
+                      const Expanded(child: SizedBox()),
+
+                      // ── Bottom link ───────────────────────────────────────
+                      AuthBottomLink(
+                        questionText: "Don't have an account?",
+                        actionText: 'Sign Up',
+                        onPressed: () {
+                          Navigator.pushNamed(context, AppRoutes.register);
+                        },
+                      ),
+                      SizedBox(height: bottomPad),
+                    ],
                   ),
-                  const Expanded(child: Divider()),
-                ],
-              ),
-              SizedBox(height: sectionGap),
-              CustomTextField(
-                labelText: 'Email Address',
-                hintText: 'example@company.com',
-              ),
-              if (fieldGap > 0) SizedBox(height: fieldGap),
-              CustomTextField(labelText: 'Password', isPassword: true),
-              if (fieldGap > 0) SizedBox(height: fieldGap),
-              SizedBox(
-                height: isTiny
-                    ? 12
-                    : isSmall
-                    ? 18
-                    : 25,
-              ),
-              PrimaryButton(
-                label: 'Sign In',
-                borderRadius: 12,
-                onPressed: () {},
-              ),
-              const Spacer(),
-              AuthBottomLink(
-                questionText: "Don't have an account?",
-                actionText: 'Sign Up',
-                onPressed: () {
-                  Navigator.pushNamed(context, AppRoutes.register);
-                },
-              ),
-            ],
+                );
+              },
+            ),
           ),
         ),
       ),
