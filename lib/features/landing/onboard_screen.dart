@@ -4,6 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:voice_task_ai/core/constants/app_assets.dart';
 import 'package:voice_task_ai/core/constants/app_colors.dart';
 import 'package:voice_task_ai/core/widgets/primary_button.dart';
+import 'package:voice_task_ai/routes/app_routes.dart';
 
 class OnboardScreen extends StatefulWidget {
   const OnboardScreen({super.key});
@@ -91,7 +92,12 @@ class _OnboardScreenState extends State<OnboardScreen> {
                 ],
               ),
 
-              PrimaryButton(label: 'Get Started', onPressed: () {}),
+              PrimaryButton(
+                label: 'Get Started',
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.login);
+                },
+              ),
             ],
           ),
         ),

@@ -31,19 +31,21 @@ class PrimaryButton extends StatelessWidget {
     final bool isTablet = screenWidth >= 600;
     final bool isDesktop = screenWidth >= 1024;
 
-    final double responsiveHeight = height ??
+    final double responsiveHeight =
+        height ??
         (isDesktop
             ? 68
             : isTablet
-                ? 64
-                : 56);
+            ? 64
+            : 56);
 
-    final double responsiveFontSize = fontSize ??
+    final double responsiveFontSize =
+        fontSize ??
         (isDesktop
             ? 22
             : isTablet
-                ? 20
-                : 18);
+            ? 20
+            : 18);
 
     return SizedBox(
       width: width ?? double.infinity,
