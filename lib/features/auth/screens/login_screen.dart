@@ -187,7 +187,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       PrimaryButton(
                         label: 'Sign In',
                         borderRadius: isTablet ? 14 : 12,
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacementNamed(
+                            context,
+                            AppRoutes.bottomBar,
+                          );
+                        },
                       ),
 
                       // ── Flexible gap fills remaining space ────────────────

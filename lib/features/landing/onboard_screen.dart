@@ -32,10 +32,10 @@ class _OnboardScreenState extends State<OnboardScreen> {
     final double verticalPadding = screenHeight * 0.02;
 
     final double animationHeight = isDesktop
-        ? screenHeight * 0.45
+        ? screenHeight * 0.4
         : isTablet
-        ? screenHeight * 0.42
-        : screenHeight * 0.40;
+        ? screenHeight * 0.4
+        : screenHeight * 0.35;
 
     final double titleFontSize = isDesktop
         ? 40
